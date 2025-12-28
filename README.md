@@ -115,3 +115,7 @@ CORS is an important **browser security feature**.
 A server must explicitly allow another origin, otherwise the browser blocks the request.  
 This project practically demonstrates how CORS works and how to enable it safely.
 
+
+
+<img width="1920" height="1080" alt="Screenshot (96)" src="https://github.com/user-attachments/assets/d4d24e9e-af13-40a6-9d7d-aab0802c0b18" />
+
