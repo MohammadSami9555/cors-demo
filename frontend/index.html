@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CORS Demo</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#eef3ff;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:0;
+    }
+
+    .container{
+      background:white;
+      padding:30px 40px;
+      border-radius:15px;
+      box-shadow:0 0 25px rgba(0,0,0,0.1);
+      width: 70%;
+    }
+
+    h1{
+      text-align:center;
+      margin-top:0;
+      color:#222;
+    }
+
+    .buttons{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    button{
+      padding:12px 20px;
+      margin:8px;
+      border:none;
+      border-radius:25px;
+      font-size:14px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    button:nth-child(1){
+      background:#28a745;
+      color:white;
+    }
+
+    button:nth-child(2){
+      background:#007bff;
+      color:white;
+    }
+
+    #output{
+      margin-top:15px;
+      padding:18px;
+      border-radius:10px;
+      font-size:16px;
+      background:#f8f9ff;
+      border:1px dashed #999;
+      min-height:50px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🔐 CORS Demo Project</h1>
+
+  <div class="buttons">
+    <button onclick="callSameOrigin()">Call Same-Origin API (4000)</button>
+    <button onclick="callCrossOrigin()">Call Cross-Origin API (5000)</button>
+  </div>
+
+  <pre id="output">👇 Click any button...</pre>
+
+</div>
+
+<script>
+
+function callSameOrigin(){
+  fetch("http://localhost:4000/")
+  .then(res => res.text())
+  .then(data => {
+     const box = document.getElementById("output");
+     box.style.color="green";
+     box.innerText = "✔️ Same-Origin Response:\n\n" + data;
+  })
+  .catch(err => console.log(err));
+}
+
+function callCrossOrigin(){
+  fetch("http://localhost:5000/")
+  .then(res => res.text())
+  .then(data => {
+    const box = document.getElementById("output");
+    box.style.color="blue";
+    box.innerText = "🌍 Cross-Origin Response:\n\n" + data;
+  })
+  .catch(err => {
+     const box = document.getElementById("output");
+     box.style.color="red";
+     box.innerText = "❌ CORS Error — Blocked by Browser\n\nCheck Console";
+     console.log(err);
+  });
+}
+
+</script>
+
+</body>
+</html>
